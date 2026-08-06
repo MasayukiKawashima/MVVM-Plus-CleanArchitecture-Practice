@@ -1,14 +1,13 @@
 //
-//  MVVM_CleanArchitecturePracticeTests.swift
-//  MVVM+CleanArchitecturePracticeTests
+//  MVVM_CleanArchitecturePracticeUnitTests.swift
+//  MVVM+CleanArchitecturePracticeUnitTests
 //
-//  Created by 川島真之 on 2026/07/21.
+//  Created by 川島真之 on 2026/08/04.
 //
 
 import XCTest
-@testable import MVVM_CleanArchitecturePractice
 
-final class MVVM_CleanArchitecturePracticeTests: XCTestCase {
+final class MVVM_CleanArchitecturePracticeUnitTests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
@@ -30,7 +29,7 @@ final class MVVM_CleanArchitecturePracticeTests: XCTestCase {
 
     func testPerformanceExample() throws {
         // This is an example of a performance test case.
-        self.measure {
+        measure {
             // Put the code you want to measure the time of here.
         }
     }
