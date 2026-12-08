@@ -10,18 +10,30 @@ import Combine
 
 class HomeViewController: UIViewController {
 
+  // MARK: - Properties
+
   // HomeView をプロパティとして保持
   private let homeView = HomeView()
 
   // ViewModel を保持（本番用のUseCase＋Repository実装を注入）
-  private let viewModel = HomeViewModel(
-    useCase: SearchRepositoriesUseCase(
-      repository: GitHubRepositoryImpl()
-    )
-  )
+  private let viewModel: HomeViewModel
 
   // Combine の購読を保持
   private var cancellables = Set<AnyCancellable>()
+
+    // MARK: - Init
+
+  init(viewModel: HomeViewModel) {
+    self.viewModel = viewModel
+
+    super.init(nibName: nil, bundle: nil)
+  }
+
+  required init?(coder: NSCoder) {
+     fatalError("init(coder:) has not been implemented")
+   }
+
+  // MARK: - LifeCycle
 
   override func loadView() {
     view = homeView
@@ -41,8 +53,9 @@ class HomeViewController: UIViewController {
     bindViewModel()
   }
 
-  // MARK: - Binding
+  // MARK: - Methods
 
+  /// ViewModelとバインド
   private func bindViewModel() {
     viewModel.$repositories
       .receive(on: DispatchQueue.main)
@@ -54,6 +67,7 @@ class HomeViewController: UIViewController {
 }
 
 // MARK: - UISearchBarDelegate
+
 extension HomeViewController: UISearchBarDelegate {
   func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
     searchBar.resignFirstResponder() // キーボードを閉じる

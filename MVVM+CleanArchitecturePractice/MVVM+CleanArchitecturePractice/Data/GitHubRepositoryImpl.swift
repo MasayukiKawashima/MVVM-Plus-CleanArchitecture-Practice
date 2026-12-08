@@ -14,7 +14,7 @@ final class GitHubRepositoryImpl: GitHubRepositoryProtocol {
   private let apiClient: GitHubAPIClientProtocol
 
   // APIクライアントを注入（既定は本番用の GitHubAPIClient）
-  init(apiClient: GitHubAPIClientProtocol = GitHubAPIClient()) {
+  init(apiClient: GitHubAPIClientProtocol) {
     self.apiClient = apiClient
   }
 
